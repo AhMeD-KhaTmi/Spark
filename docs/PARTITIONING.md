@@ -78,7 +78,7 @@ Pour reconstruire le [graphique SVG des médianes](assets/partitioning/benchmark
 python plot_partitionnement.py partition_benchmark_results/benchmark_partitionnement.json partition_benchmark_results/benchmark_partitionnement.svg
 ```
 
-Dans la démonstration Web UI, le job 74 contient le stage 141. Les quatre tâches ont la même heure de lancement enregistrée. Elles se recouvrent pendant environ 2,9 secondes en local. Le stage lit 341 204 octets de shuffle (333,2 Kio) pour 10 000 lignes, écrits dans le stage amont 139. Le temps du stage RDD inclut le démarrage des workers Python. Il ne fait pas partie des timings DataFrame. La chronologie de la diapositive 43 est tracée à partir des débuts et durées exportés par Spark.
+Dans la démonstration Web UI, le job 74 contient le stage 141. Les quatre tâches ont la même heure de lancement enregistrée. Elles se recouvrent pendant environ 2,9 secondes en local. Le stage lit 341 204 octets de shuffle (333,2 Kio) pour 10 000 lignes, écrits dans le stage amont 139. Le temps du stage RDD inclut le démarrage des workers Python. Il ne fait pas partie des timings DataFrame. La chronologie de la diapositive 19 est tracée à partir des débuts et durées exportés par Spark.
 
 - [PowerShell, sortie réelle du TP 15](assets/partitioning/partition_terminal.png)
 - [DAG du job 74](assets/partitioning/partition_ui_job.png), [stage 141](assets/partitioning/partition_ui_stage.png) et [Executors](assets/partitioning/partition_ui_executors.png)

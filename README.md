@@ -4,7 +4,7 @@ This course project uses PySpark to inspect a JSON Lines dataset, load it into a
 
 ## Presentation
 
-[Download the final French presentation](Spark_Presentation_Finale.html) and open the HTML file in a browser. The first 35 slides cover all 14 practical steps, live PowerShell evidence, and the cache benchmark. Slides 36–44 cover the optional local partitioning experiments. Images are embedded. Use the arrow keys to navigate, O for the overview, and N for speaker notes.
+[Download the final French presentation](Spark_Presentation_Finale.html) and open the HTML file in a browser. The main talk has 20 slides, with five per presenter. It follows the original 14-step TP, then shows the results, cache benchmark, and Spark Web UI evidence. A 24-slide appendix holds the detailed commands, query examples, and the optional partitioning experiments. Images are embedded. Use the arrow keys for the talk, O for the grouped overview, and N for speaker notes.
 
 ## Dataset and results
 
@@ -102,6 +102,6 @@ The benchmark covers six configurations, with eight measured trials each. The [p
 | [`data_inspection.txt`](data_inspection.txt), [`pyspark_shell_session.txt`](pyspark_shell_session.txt) | Dataset inspection and interactive shell evidence for steps 1–3. |
 | [`tp_partitionnement.py`](tp_partitionnement.py), [`benchmark_partitionnement.py`](benchmark_partitionnement.py) | Optional steps 15–16 with measured local partitioning experiments. |
 | [`install_log.txt`](install_log.txt) | Verified versions and setup diagnostics. |
-| [`Spark_Presentation_Finale.html`](Spark_Presentation_Finale.html) | Final 44-slide French presentation with a nine-slide optional partitioning appendix. |
+| [`Spark_Presentation_Finale.html`](Spark_Presentation_Finale.html) | French presentation with a 20-slide main talk and a 24-slide technical appendix. |
 | [`Spark_Presentation_Illustree.html`](Spark_Presentation_Illustree.html) | Earlier illustrated presentation. |
 | [`presentation_spark.html`](presentation_spark.html), [`assets/`](assets/) | Earlier presentation prototype and its images. |
