@@ -4,7 +4,7 @@ This course project uses PySpark to inspect a JSON Lines dataset, load it into a
 
 ## Presentation
 
-[Download the illustrated French presentation](Spark_Presentation_Illustree.html) and open the HTML file in a browser. The images are embedded in the file.
+[Download the final French presentation](Spark_Presentation_Finale.html) and open the HTML file in a browser. The 36 slides include all 14 practical steps, real PowerShell captures, the measured cache comparison, and the Spark Web UI. Images are embedded. Use the arrow keys to navigate, O for the overview, and N for speaker notes.
 
 ## Dataset and results
 
@@ -52,6 +52,8 @@ try {
 
 ## Screenshots and execution evidence
 
+The final presentation adds five [direct PowerShell captures](docs/assets/powershell/README.md) from a live PySpark run. The earlier evidence remains below.
+
 ![Windows Terminal showing a successful Spark practical run, cache status and matching France counts](docs/assets/evidence/tp_execution_terminal.png)
 
 | Capture | What it shows |
@@ -88,5 +90,6 @@ The France count returned 94 in every trial. Its median was **72.0 ms without Sp
 | [`sql_syntax_demo.py`](sql_syntax_demo.py), [`sql_syntax_demo_output.txt`](sql_syntax_demo_output.txt) | DataFrame and Spark SQL examples, including a physical query plan. |
 | [`data_inspection.txt`](data_inspection.txt), [`pyspark_shell_session.txt`](pyspark_shell_session.txt) | Dataset inspection and interactive shell evidence for steps 1–3. |
 | [`install_log.txt`](install_log.txt) | Verified versions and setup diagnostics. |
-| [`Spark_Presentation_Illustree.html`](Spark_Presentation_Illustree.html) | Current French presentation with 18 slides and embedded illustrations. |
+| [`Spark_Presentation_Finale.html`](Spark_Presentation_Finale.html) | Final 36-slide French presentation with the complete TP, benchmark, and Spark Web UI. |
+| [`Spark_Presentation_Illustree.html`](Spark_Presentation_Illustree.html) | Earlier illustrated presentation. |
 | [`presentation_spark.html`](presentation_spark.html), [`assets/`](assets/) | Earlier presentation prototype and its images. |
