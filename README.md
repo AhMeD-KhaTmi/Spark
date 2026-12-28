@@ -46,6 +46,29 @@ try {
 }
 ```
 
+## Screenshots and execution evidence
+
+![Windows Terminal showing a successful Spark practical run, cache status and matching France counts](docs/assets/evidence/tp_execution_terminal.png)
+
+| Capture | What it shows |
+| --- | --- |
+| [Installation](docs/assets/evidence/installation_terminal.png) | Python, Java and Spark versions from fresh version checks. |
+| [Dataset](docs/assets/evidence/dataset_terminal.png) | File size, line count and the first and last ten records. |
+| [PySpark shell](docs/assets/evidence/shell_terminal.png) | Archived interactive transcript showing the SparkSession and a smoke test. |
+| [TP execution](docs/assets/evidence/tp_execution_terminal.png) | Fresh run with exit code 0, recorded counts, and cache status. |
+| [`show()`](docs/assets/evidence/show_terminal.png) and [`limit(10).show()`](docs/assets/evidence/limit_terminal.png) | Saved TP output showing 20 and 10 rows respectively. |
+| [SQL demo](docs/assets/evidence/sql_terminal.png) | Saved SQL output including the France count and physical plan. |
+
+The images are Windows Terminal captures. The shell, display tables, and SQL images show saved output. See the [evidence index](docs/EXECUTION_RESULTS.md), [TP rerun log](docs/assets/evidence/tp_fresh_run_output.txt), [SQL rerun log](docs/assets/evidence/sql_fresh_run_output.txt), and [capture provenance](docs/assets/evidence/CAPTURE_PROVENANCE.md).
+
+## Project and defense notes
+
+- [Assignment requirements and environment](docs/PROJECT_CONTEXT.md)
+- [All 14 TP questions with code and results](docs/TP_QUESTIONS_AND_SOLUTIONS.md)
+- [Spark concepts and what the TP demonstrates](docs/TECHNICAL_CONCEPTS.md)
+- [HTML prototype review](docs/PROTOTYPE_REVIEW.md) and [suggested slide plan](docs/RECOMMENDED_SLIDE_PLAN.md)
+- [Defense questions and answers](docs/DEFENSE_QUESTIONS.md)
+
 ## Project files
 
 | File | Purpose |

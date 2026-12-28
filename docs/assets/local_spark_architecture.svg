@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual architecture of the local Spark run</title>
+  <desc id="desc">Python driver creates a SparkSession, the local Spark engine executes tasks over partitions from the JSON file, and a Python worker runs the RDD lambda.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2779a9"/></marker>
+  </defs>
+  <rect width="1200" height="530" rx="28" fill="#f5f9fc"/>
+  <text x="50" y="63" font-family="Arial,sans-serif" font-weight="700" font-size="31" fill="#11334d">Spark in this TP: one Windows computer, local[*]</text>
+  <rect x="48" y="130" width="278" height="182" rx="18" fill="#0f3656"/>
+  <text x="76" y="175" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#fff">Python driver</text>
+  <text x="76" y="214" font-family="Arial,sans-serif" font-size="21" fill="#dceef7">tp_spark_sql.py</text>
+  <text x="76" y="249" font-family="Arial,sans-serif" font-size="21" fill="#dceef7">SparkSession</text>
+  <text x="76" y="282" font-family="Arial,sans-serif" font-size="21" fill="#dceef7">Actions request results</text>
+  <rect x="454" y="125" width="405" height="195" rx="18" fill="#e1f1fa" stroke="#54a9d2" stroke-width="3"/>
+  <text x="483" y="170" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#11334d">Local Spark engine</text>
+  <text x="483" y="208" font-family="Arial,sans-serif" font-size="21" fill="#244b68">Plans DataFrame and SQL work</text>
+  <rect x="482" y="236" width="103" height="53" rx="10" fill="#b3e4f5"/><text x="506" y="269" font-family="Arial,sans-serif" font-size="19" fill="#11334d">Task 1</text>
+  <rect x="598" y="236" width="103" height="53" rx="10" fill="#b3e4f5"/><text x="622" y="269" font-family="Arial,sans-serif" font-size="19" fill="#11334d">Task 2</text>
+  <rect x="714" y="236" width="103" height="53" rx="10" fill="#b3e4f5"/><text x="738" y="269" font-family="Arial,sans-serif" font-size="19" fill="#11334d">Task n</text>
+  <rect x="943" y="135" width="210" height="120" rx="18" fill="#fff0e8" stroke="#e58956" stroke-width="3"/>
+  <text x="970" y="177" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#6b3519">Input file</text>
+  <text x="970" y="212" font-family="Arial,sans-serif" font-size="19" fill="#6b3519">agents.json</text>
+  <path d="M 326 221 L 443 221" stroke="#2779a9" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M 943 195 L 870 195" stroke="#2779a9" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="454" y="376" width="405" height="104" rx="18" fill="#eaf4ee" stroke="#6aab7b" stroke-width="3"/>
+  <text x="483" y="416" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#204f32">Python worker for RDD lambda</text>
+  <text x="483" y="449" font-family="Arial,sans-serif" font-size="19" fill="#315e41">Needed for step 14's Python filter</text>
+  <path d="M 658 320 L 658 365" stroke="#2779a9" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="48" y="503" font-family="Arial,sans-serif" font-size="17" fill="#52677a">Conceptual handover diagram; not a trace of real process IDs, task count or a remote cluster.</text>
+</svg>
