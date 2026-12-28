@@ -4,7 +4,7 @@ This course project uses PySpark to inspect a JSON Lines dataset, load it into a
 
 ## Presentation
 
-[Download the final French presentation](Spark_Presentation_Finale.html) and open the HTML file in a browser. The 36 slides include all 14 practical steps, real PowerShell captures, the measured cache comparison, and the Spark Web UI. Images are embedded. Use the arrow keys to navigate, O for the overview, and N for speaker notes.
+[Download the final French presentation](Spark_Presentation_Finale.html) and open the HTML file in a browser. The first 36 slides cover all 14 practical steps, live PowerShell evidence, and the cache benchmark. Slides 37–45 cover the optional local partitioning experiments. Images are embedded. Use the arrow keys to navigate, O for the overview, and N for speaker notes.
 
 ## Dataset and results
 
@@ -73,6 +73,17 @@ The France count returned 94 in every trial. Its median was **72.0 ms without Sp
 
 [Method, commands and results](docs/LOCAL_EXPERIMENTS.md) · [Raw measurements](docs/assets/experiments/benchmark_results.json) · [Job and DAG](docs/assets/experiments/spark_ui_job.png) · [Storage](docs/assets/experiments/spark_ui_storage.png) · [Executors](docs/assets/experiments/spark_ui_executors.png)
 
+## Optional TP 15–16: local partitioning
+
+The original JSON scan produced one partition. With `local[4]`, four round-robin partitions each held 2,500 rows. Hashing by country put 5,318 rows in the largest partition. Every layout preserved all 10,000 rows and still gave 94 France records.
+
+The benchmark covers six configurations, with eight measured trials each. The [partitioning guide](docs/PARTITIONING.md) explains the methods, Windows and Linux commands, recorded results and limitations. See the [real PowerShell capture](docs/assets/partitioning/partition_terminal.png), [Spark Web UI stage](docs/assets/partitioning/partition_ui_stage.png), and [timing chart](docs/assets/partitioning/benchmark_partitionnement.svg).
+
+```powershell
+& .\.venv\Scripts\python.exe .\tp_partitionnement.py --threads 4 --ui
+& .\.venv\Scripts\python.exe .\benchmark_partitionnement.py
+```
+
 ## Project and defense notes
 
 - [Assignment requirements and environment](docs/PROJECT_CONTEXT.md)
@@ -89,7 +100,8 @@ The France count returned 94 in every trial. Its median was **72.0 ms without Sp
 | [`tp_spark_sql.py`](tp_spark_sql.py), [`tp_spark_sql_output.txt`](tp_spark_sql_output.txt) | Practical steps 4–14 and their recorded output. |
 | [`sql_syntax_demo.py`](sql_syntax_demo.py), [`sql_syntax_demo_output.txt`](sql_syntax_demo_output.txt) | DataFrame and Spark SQL examples, including a physical query plan. |
 | [`data_inspection.txt`](data_inspection.txt), [`pyspark_shell_session.txt`](pyspark_shell_session.txt) | Dataset inspection and interactive shell evidence for steps 1–3. |
+| [`tp_partitionnement.py`](tp_partitionnement.py), [`benchmark_partitionnement.py`](benchmark_partitionnement.py) | Optional steps 15–16 with measured local partitioning experiments. |
 | [`install_log.txt`](install_log.txt) | Verified versions and setup diagnostics. |
-| [`Spark_Presentation_Finale.html`](Spark_Presentation_Finale.html) | Final 36-slide French presentation with the complete TP, benchmark, and Spark Web UI. |
+| [`Spark_Presentation_Finale.html`](Spark_Presentation_Finale.html) | Final 45-slide French presentation with a nine-slide optional partitioning appendix. |
 | [`Spark_Presentation_Illustree.html`](Spark_Presentation_Illustree.html) | Earlier illustrated presentation. |
 | [`presentation_spark.html`](presentation_spark.html), [`assets/`](assets/) | Earlier presentation prototype and its images. |

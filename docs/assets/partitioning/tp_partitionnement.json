@@ -1,0 +1,113 @@
+{
+  "spark": "4.3.0",
+  "master": "local[4]",
+  "input_counts": [
+    10000
+  ],
+  "layouts": {
+    "repartition(2)": {
+      "partitions": [
+        5000,
+        5000
+      ],
+      "france": 94,
+      "identical_rows": true
+    },
+    "repartition(4)": {
+      "partitions": [
+        2500,
+        2500,
+        2500,
+        2500
+      ],
+      "france": 94,
+      "identical_rows": true
+    },
+    "repartition(8)": {
+      "partitions": [
+        1250,
+        1250,
+        1250,
+        1250,
+        1250,
+        1250,
+        1250,
+        1250
+      ],
+      "france": 94,
+      "identical_rows": true
+    },
+    "repartition(16)": {
+      "partitions": [
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625,
+        625
+      ],
+      "france": 94,
+      "identical_rows": true
+    },
+    "hash(country_name, 4)": {
+      "partitions": [
+        1613,
+        1627,
+        1442,
+        5318
+      ],
+      "france": 94,
+      "identical_rows": true
+    },
+    "coalesce(2) after 4": {
+      "partitions": [
+        5000,
+        5000
+      ],
+      "france": 94,
+      "identical_rows": true
+    }
+  },
+  "partials": [
+    {
+      "partition": 0,
+      "total": 2500,
+      "france": 26,
+      "pid": 23880
+    },
+    {
+      "partition": 1,
+      "total": 2500,
+      "france": 21,
+      "pid": 23768
+    },
+    {
+      "partition": 2,
+      "total": 2500,
+      "france": 16,
+      "pid": 24064
+    },
+    {
+      "partition": 3,
+      "total": 2500,
+      "france": 31,
+      "pid": 24216
+    }
+  ],
+  "host_count": 1,
+  "france": 94,
+  "job_ids": [
+    73,
+    74
+  ]
+}

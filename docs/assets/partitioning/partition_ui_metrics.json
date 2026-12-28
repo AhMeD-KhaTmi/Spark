@@ -1,0 +1,34 @@
+{
+  "job_id": 74,
+  "map_stage": 139,
+  "stage_id": 141,
+  "shuffle_read_bytes": 341204,
+  "shuffle_write_bytes": 341204,
+  "task_count": 4,
+  "tasks": [
+    {
+      "partition_index": 0,
+      "launch": "2026-12-28T23:12:05.914GMT",
+      "duration_ms": 2853,
+      "status": "SUCCESS"
+    },
+    {
+      "partition_index": 1,
+      "launch": "2026-12-28T23:12:05.914GMT",
+      "duration_ms": 2853,
+      "status": "SUCCESS"
+    },
+    {
+      "partition_index": 2,
+      "launch": "2026-12-28T23:12:05.914GMT",
+      "duration_ms": 2853,
+      "status": "SUCCESS"
+    },
+    {
+      "partition_index": 3,
+      "launch": "2026-12-28T23:12:05.914GMT",
+      "duration_ms": 2955,
+      "status": "SUCCESS"
+    }
+  ]
+}

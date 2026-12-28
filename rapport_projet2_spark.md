@@ -502,6 +502,12 @@ DataFrame France: 94
 - **T8 :** Spark est un moteur de traitement, et non une base NoSQL.
 - **Environnement :** le premier essai de `spark-submit` a échoué faute de variables Python et `SPARK_HOME`. L'essai corrigé a affiché Spark 4.3.0. Une première tentative de piloter le shell par entrée redirigée n'a pas créé `spark` ; la vraie session interactive a ensuite réussi. L'absence de `winutils.exe` a produit un avertissement sans bloquer le TP.
 
+## 6. Approfondissement facultatif : partitionnement local
+
+**Étape 15.** Sur le même fichier de 10 000 lignes, la lecture a produit une partition. En mode `local[4]`, `repartition(4)` a réparti 2 500 lignes dans chaque partition. Avec la clé `country_name`, les quatre tailles mesurées sont 1 613, 1 627, 1 442 et 5 318. `coalesce(2)` après la répartition cyclique a regroupé les quatre partitions en deux groupes de 5 000 lignes. Les lignes et leurs multiplicités ont été vérifiées avec `exceptAll()` dans les deux sens. Les comptes partiels du RDD, 26 + 21 + 16 + 31, donnent 94 comme le DataFrame et Spark SQL.
+
+**Étape 16.** Six configurations locales ont été mesurées à raison de huit essais chacune après échauffement. À quatre threads, les médianes de bout en bout de **189,8 ms à 4 partitions** et **287,0 ms à 16 partitions** incluent lecture, répartition, matérialisation et comptage. Le stage 141 du job affiché dans Spark Web UI a exécuté quatre tâches qui se chevauchent sur le même ordinateur. Les [commandes, mesures brutes, graphiques et captures](docs/PARTITIONING.md) documentent l'expérience et ses limites.
+
 ## Conclusion
 
 Le TP montre la lecture d'un fichier JSON Lines, les transformations paresseuses, les actions, le cache et le passage d'un DataFrame à un RDD. Les requêtes SQL et l'API DataFrame utilisent Spark SQL et donnent les mêmes résultats. Toutes les étapes 1 à 14 ont été exécutées sur le fichier original.
