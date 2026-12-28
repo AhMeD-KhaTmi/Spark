@@ -16,7 +16,7 @@ This document distinguishes **observed in this TP** from **background theory**. 
 | Transformation | Operation that returns a new logical collection. | `filter`, `limit`, `select`, `withColumn` and `groupBy` appear in scripts. | No custom lineage visualization was captured. |
 | Action | Operation that requests a result and triggers execution. | `count`, `first`, `show`, `take` and limited `collect` appear in run logs. | Large `collect()` behaviour; the demo deliberately limits it to two rows. |
 | Lazy evaluation | Spark delays executing transformations until an action needs results. | The script constructs `french_agents` before calling `first()`/`show()`/`count()`. This is consistent with Spark's execution model. | The TP did not instrument a job timeline to prove the exact start time of each transformation. |
-| Caching and persistence | `persist()` marks a DataFrame for reuse, storing computed partitions after an action; `unpersist()` releases it. | Log shows `is_cached: True`, storage level `Disk Memory Deserialized 1x Replicated`, and `count apres persist: 10000`; source calls `unpersist()`. | Cache-hit metrics, storage-tab screenshot, measured speedup or memory footprint. |
+| Caching and persistence | `persist()` marks a DataFrame for reuse, storing computed partitions after an action; `unpersist()` releases it. | Log shows `is_cached: True`, storage level `Disk Memory Deserialized 1x Replicated`, and `count apres persist: 10000`; source calls `unpersist()`. | The [separate local experiment](LOCAL_EXPERIMENTS.md) records cached partitions, storage size, and count duration. The original TP checks cache state and the row count. |
 
 ## Concrete data flow in this project
 

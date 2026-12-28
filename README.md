@@ -19,7 +19,7 @@ The [course dataset](https://s3-eu-west-1.amazonaws.com/course.oc-static.com/cou
 | Rows displayed | 20 with `show()`, 10 with `limit(10).show()` |
 | Persistence | `is_cached: True`, followed by a count of 10,000 rows |
 
-The project ran on one Windows machine in Spark's `local[*]` mode. Cache behavior was checked through the storage state and row count. No performance benchmark was recorded.
+The project ran on one Windows machine in Spark's `local[*]` mode. Cache behavior was checked through the storage state and row count. A separate local benchmark measured the France count with and without Spark caching.
 
 ## Run the project on Windows
 
@@ -65,6 +65,12 @@ try {
 
 The images are Windows Terminal captures. The shell, display tables, and SQL images show saved output. See the [evidence index](docs/EXECUTION_RESULTS.md), [TP rerun log](docs/assets/evidence/tp_fresh_run_output.txt), [SQL rerun log](docs/assets/evidence/sql_fresh_run_output.txt), and [capture provenance](docs/assets/evidence/CAPTURE_PROVENANCE.md).
 
+## Cache benchmark and Spark Web UI
+
+The France count returned 94 in every trial. Its median was **72.0 ms without Spark caching** and **54.6 ms with the cache already populated**. Filling the cache took **99.8 ms** on median. These are measurements of one local query.
+
+[Method, commands and results](docs/LOCAL_EXPERIMENTS.md) · [Raw measurements](docs/assets/experiments/benchmark_results.json) · [Job and DAG](docs/assets/experiments/spark_ui_job.png) · [Storage](docs/assets/experiments/spark_ui_storage.png) · [Executors](docs/assets/experiments/spark_ui_executors.png)
+
 ## Project and defense notes
 
 - [Assignment requirements and environment](docs/PROJECT_CONTEXT.md)
@@ -82,5 +88,5 @@ The images are Windows Terminal captures. The shell, display tables, and SQL ima
 | [`sql_syntax_demo.py`](sql_syntax_demo.py), [`sql_syntax_demo_output.txt`](sql_syntax_demo_output.txt) | DataFrame and Spark SQL examples, including a physical query plan. |
 | [`data_inspection.txt`](data_inspection.txt), [`pyspark_shell_session.txt`](pyspark_shell_session.txt) | Dataset inspection and interactive shell evidence for steps 1–3. |
 | [`install_log.txt`](install_log.txt) | Verified versions and setup diagnostics. |
-| [`Spark_Presentation_Illustree.html`](Spark_Presentation_Illustree.html) | Current French presentation with 16 slides and embedded illustrations. |
+| [`Spark_Presentation_Illustree.html`](Spark_Presentation_Illustree.html) | Current French presentation with 18 slides and embedded illustrations. |
 | [`presentation_spark.html`](presentation_spark.html), [`assets/`](assets/) | Earlier presentation prototype and its images. |

@@ -22,7 +22,7 @@ These are preparation notes for an oral defense. Answers distinguish the **gener
 18. **What did both two-condition methods return?** Each returned **41** agents whose `country_name` is France and `latitude < 0`. This matches the handout's expected result.
 19. **Why does `show()` display only 20 rows?** That is its default display count. There are 94 French rows in the file; `limit(10).show()` displays ten rows by design.
 20. **What does `persist()` do here?** It marks `agents` for caching; the later `count()` materializes it. The log shows `is_cached: True` and `Disk Memory Deserialized 1x Replicated`. The script later calls `unpersist()`.
-21. **Did caching make the project faster?** No timing or cache-hit measurement was recorded, so no measured speedup can be claimed.
+21. **Did caching make the project faster?** In the [separate local benchmark](LOCAL_EXPERIMENTS.md#benchmark-results), the median fell from 72.0 ms to 54.6 ms with the cache filled. Filling it took 99.8 ms on median. The result applies to this repeated query.
 22. **What does the RDD result prove?** The RDD and DataFrame filters both counted **94** French records. It checks result agreement, not relative performance.
 23. **What is a temporary SQL view?** A session-scoped name for a DataFrame. The demo used `createOrReplaceTempView('agents')` and then `spark.sql(...)`; it did not create a permanent database table.
 24. **Why was Spark 4.3.0 used instead of the handout's 2.3.1 path?** The working Windows setup had Python 3.12 and Java 17, while the handout command refers to an older Spark distribution. The deviation is documented; all required API operations were executed on PySpark 4.3.0.

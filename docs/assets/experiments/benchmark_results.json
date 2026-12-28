@@ -1,0 +1,98 @@
+{
+  "utc": "2026-12-28T16:47:58.082776+00:00",
+  "spark": "4.3.0",
+  "python": "3.12.10",
+  "os": "Windows",
+  "master": "local[*]",
+  "default_parallelism": 12,
+  "input_partitions": 1,
+  "dataset_rows": 10000,
+  "france_rows": 94,
+  "trials": [
+    {
+      "pair": 1,
+      "order": [
+        "without_cache",
+        "with_cache"
+      ],
+      "without_cache": 107.6407,
+      "cache_fill_ms": 129.6345,
+      "with_cache": 75.8377
+    },
+    {
+      "pair": 2,
+      "order": [
+        "with_cache",
+        "without_cache"
+      ],
+      "cache_fill_ms": 119.4898,
+      "with_cache": 71.0542,
+      "without_cache": 75.2732
+    },
+    {
+      "pair": 3,
+      "order": [
+        "without_cache",
+        "with_cache"
+      ],
+      "without_cache": 76.7526,
+      "cache_fill_ms": 116.8812,
+      "with_cache": 53.0146
+    },
+    {
+      "pair": 4,
+      "order": [
+        "with_cache",
+        "without_cache"
+      ],
+      "cache_fill_ms": 101.7494,
+      "with_cache": 56.2604,
+      "without_cache": 71.2741
+    },
+    {
+      "pair": 5,
+      "order": [
+        "without_cache",
+        "with_cache"
+      ],
+      "without_cache": 72.8097,
+      "cache_fill_ms": 97.8032,
+      "with_cache": 52.5906
+    },
+    {
+      "pair": 6,
+      "order": [
+        "with_cache",
+        "without_cache"
+      ],
+      "cache_fill_ms": 91.5632,
+      "with_cache": 53.0337,
+      "without_cache": 68.7687
+    },
+    {
+      "pair": 7,
+      "order": [
+        "without_cache",
+        "with_cache"
+      ],
+      "without_cache": 68.5672,
+      "cache_fill_ms": 92.0171,
+      "with_cache": 51.5704
+    },
+    {
+      "pair": 8,
+      "order": [
+        "with_cache",
+        "without_cache"
+      ],
+      "cache_fill_ms": 86.7811,
+      "with_cache": 56.9483,
+      "without_cache": 58.267
+    }
+  ],
+  "median_ms": {
+    "without_cache": 72.0419,
+    "with_cache": 54.64705,
+    "cache_fill_ms": 99.77629999999999
+  }
+}

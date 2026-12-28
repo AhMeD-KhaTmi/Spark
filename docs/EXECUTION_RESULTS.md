@@ -1,6 +1,6 @@
 # Execution results and evidence inventory
 
-All results below are taken from archived source files. The copied logs are the authoritative full outputs; this page selects values relevant to a presentation. **No runtime performance measurement was performed.**
+All results below are taken from archived source files. The copied logs are the authoritative full outputs; this page selects values relevant to a presentation. The original TP did not time queries. The later [local experiments](LOCAL_EXPERIMENTS.md) record the cache benchmark and Web UI evidence.
 
 ## Evidence index
 
@@ -23,7 +23,7 @@ All results below are taken from archived source files. The copied logs are the 
 | [`sql_fresh_run_output.txt`](assets/evidence/sql_fresh_run_output.txt) | Full raw output from a separate fresh run of the unchanged SQL demonstration. |
 | [`assets/prototype_screenshots/`](assets/prototype_screenshots/) | Captures of the **current HTML prototype**, not of TP execution. |
 
-The **original project and supplied attachment had no TP execution screenshot**. The handover now contains seven real Windows Terminal captures. `tp_execution_terminal.png`, `installation_terminal.png` and `dataset_terminal.png` show fresh runs or direct commands. The shell, `show()`, `limit(10)` and SQL captures show **saved authentic output displayed in a terminal** and are labeled that way. They are not screenshots taken at the moment of the original Spark action. The matching raw logs give full context. There is no Spark UI Storage screenshot or performance dashboard because those views were not captured or measured. The prototype slide captures must not be relabeled as execution evidence.
+The **original project and supplied attachment had no TP execution screenshot**. The handover now contains seven real Windows Terminal captures. `tp_execution_terminal.png`, `installation_terminal.png` and `dataset_terminal.png` show fresh runs or direct commands. The shell, `show()`, `limit(10)` and SQL captures show **saved authentic output displayed in a terminal** and are labeled that way. They are not screenshots taken at the moment of the original Spark action. The matching raw logs give full context. The [later Web UI captures](LOCAL_EXPERIMENTS.md#web-ui-evidence) show the separate demonstration run. The prototype slide captures must not be relabeled as execution evidence.
 
 ## Installation verification: recorded output
 
@@ -84,4 +84,4 @@ The separate syntax demonstration reported `ET: 41`, `OU: 1906`, `NON: 8188`, `I
 
 ## Performance evidence
 
-**None.** No elapsed-time comparison, throughput, memory measurement, cache-hit statistic or cluster benchmark appears in the provided project. A final presentation can explain likely uses of caching or optimized DataFrame plans as theory, but must not claim measured speedups from this TP.
+See the [local experiments](LOCAL_EXPERIMENTS.md#benchmark-results) for the raw timings and method. The benchmark compares the same local count with and without Spark persistence. The original TP records the correctness of the RDD, DataFrame, and SQL results.
