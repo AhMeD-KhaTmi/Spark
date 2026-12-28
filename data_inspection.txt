@@ -1,0 +1,30 @@
+Fichier original telecharge depuis URL du sujet
+Taille octets: 1171439
+Nombre de lignes: 10000
+Premiers 300 caracteres:
+{"id":227417393,"longitude":100.85840672174572,"latitude":33.15219798270325,"country_name":"China","sex":"Male"}
+{"id":6821129477,"longitude":-72.43795260265814,"latitude":19.325567983697297,"country_name":"Haiti","sex":"Female"}
+{"id":2078667700,"longitude":80.85636526088884,"latitude":23.645271492
+HEAD 10:
+{"id":227417393,"longitude":100.85840672174572,"latitude":33.15219798270325,"country_name":"China","sex":"Male"}
+{"id":6821129477,"longitude":-72.43795260265814,"latitude":19.325567983697297,"country_name":"Haiti","sex":"Female"}
+{"id":2078667700,"longitude":80.85636526088884,"latitude":23.645271492037235,"country_name":"India","sex":"Female"}
+{"id":477556555,"longitude":93.33604038078953,"latitude":33.45864668881662,"country_name":"China","sex":"Female"}
+{"id":1379059984,"longitude":80.7728698035823,"latitude":28.816938290678692,"country_name":"India","sex":"Female"}
+{"id":2278934249,"longitude":80.14372690674512,"latitude":24.223974351280358,"country_name":"India","sex":"Male"}
+{"id":4380736204,"longitude":122.75874146810197,"latitude":12.409991630883784,"country_name":"Philippines","sex":"Female"}
+{"id":1375733494,"longitude":77.90320433636231,"latitude":22.385712662257426,"country_name":"India","sex":"Female"}
+{"id":3693807307,"longitude":7.562942449523648,"latitude":9.967458870426357,"country_name":"Nigeria","sex":"Female"}
+{"id":6552202234,"longitude":-3.949079041016242,"latitude":16.882575147323337,"country_name":"Mali","sex":"Female"}
+TAIL 10:
+{"id":6053402542,"longitude":112.46418409158913,"latitude":2.4824992225948472,"country_name":"Malaysia","sex":"Male"}
+{"id":2915934996,"longitude":119.92851578545731,"latitude":-3.9880680812116527,"country_name":"Indonesia","sex":"Female"}
+{"id":2325190750,"longitude":78.1781559273308,"latitude":19.157273497632488,"country_name":"India","sex":"Female"}
+{"id":1294499975,"longitude":111.8091517237181,"latitude":41.389225992722515,"country_name":"China","sex":"Female"}
+{"id":1426658710,"longitude":73.62115064019089,"latitude":22.265220789594878,"country_name":"India","sex":"Male"}
+{"id":4510940262,"longitude":105.92508129644793,"latitude":17.259745932781236,"country_name":"Vietnam","sex":"Female"}
+{"id":4805300627,"longitude":8.91670172442864,"latitude":51.14879736506003,"country_name":"Germany","sex":"Female"}
+{"id":603596498,"longitude":114.44427710714564,"latitude":40.19629677271584,"country_name":"China","sex":"Male"}
+{"id":7058964901,"longitude":-84.13741158490154,"latitude":10.061552834330232,"country_name":"Costa Rica","sex":"Female"}
+{"id":1506725528,"longitude":79.02501563551237,"latitude":13.363840699197313,"country_name":"India","sex":"Female"}
+

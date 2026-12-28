@@ -1,0 +1,178 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 23:39:49 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/16 23:39:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+[Stage 0:===========================================================(1 + 0) / 1]
+
+                                                                                
+=== LECTURE ===
+root
+ |-- country_name: string (nullable = true)
+ |-- id: long (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- sex: string (nullable = true)
+
++------------+----------+------------------+------------------+------+
+|country_name|        id|          latitude|         longitude|   sex|
++------------+----------+------------------+------------------+------+
+|       China| 227417393| 33.15219798270325|100.85840672174572|  Male|
+|       Haiti|6821129477|19.325567983697297|-72.43795260265814|Female|
+|       India|2078667700|23.645271492037235| 80.85636526088884|Female|
+|       China| 477556555| 33.45864668881662| 93.33604038078953|Female|
+|       India|1379059984|28.816938290678692|  80.7728698035823|Female|
++------------+----------+------------------+------------------+------+
+only showing top 5 rows
+=== SELECT, FILTER, WHERE, BOOLEAN, ISIN, LIKE, BETWEEN ===
++------------+----------+
+|country_name|        id|
++------------+----------+
+|       China| 227417393|
+|       Haiti|6821129477|
+|       India|2078667700|
++------------+----------+
+only showing top 3 rows
++------------+----------+--------------------+--------------------+------+
+|country_name|        id|            latitude|           longitude|   sex|
++------------+----------+--------------------+--------------------+------+
+|      France|5130782577|-0.21142875508479517|-0.00395021443374...|Female|
+|      France|5125653041|  1.5099359591520582| -1.7155442515387973|Female|
+|      France|5092935162| 0.06978158062530335|  -1.529365900793559|Female|
++------------+----------+--------------------+--------------------+------+
+only showing top 3 rows
++------------+----------+--------------------+--------------------+------+
+|country_name|        id|            latitude|           longitude|   sex|
++------------+----------+--------------------+--------------------+------+
+|      France|5130782577|-0.21142875508479517|-0.00395021443374...|Female|
+|      France|5125653041|  1.5099359591520582| -1.7155442515387973|Female|
+|      France|5092935162| 0.06978158062530335|  -1.529365900793559|Female|
++------------+----------+--------------------+--------------------+------+
+only showing top 3 rows
+ET: 41
+OU: 1906
+NON: 8188
+ISIN: 1906
+LIKE: 95
+BETWEEN: 244
+=== GROUPBY, AGG, ORDERBY, LIMIT, DISTINCT, WITHCOLUMN ===
++-------------+-----+
+| country_name|count|
++-------------+-----+
+|        China| 1812|
+|        India| 1733|
+|United States|  461|
+|    Indonesia|  336|
+|     Pakistan|  315|
++-------------+-----+
+only showing top 5 rows
++-----+------------------+------------------+-----------------+
+|    n|           avg_lat|           min_lat|          max_lat|
++-----+------------------+------------------+-----------------+
+|10000|22.860143449007726|-40.96814863585786|64.14634644669262|
++-----+------------------+------------------+-----------------+
+
++------------+-------+------------------+------------------+------+
+|country_name|     id|          latitude|         longitude|   sex|
++------------+-------+------------------+------------------+------+
+|       China|1722999|27.530649048535142|100.76474221133866|  Male|
+|       China|1807928|35.634983541845465|104.54355713017515|Female|
+|       China|2192347| 37.53448762482901|121.12144391153237|Female|
++------------+-------+------------------+------------------+------+
+
+Pays distincts: 168
++------------+----------+
+|country_name|hemisphere|
++------------+----------+
+|       China|      Nord|
+|       Haiti|      Nord|
+|       India|      Nord|
++------------+----------+
+only showing top 3 rows
+=== JOIN ===
+
+[Stage 38:>                                                         (0 + 1) / 1]
+
+                                                                                
+
+[Stage 39:>                                                         (0 + 4) / 4]
+
+[Stage 39:===========================================>              (3 + 1) / 4]
+
+                                                                                
+
+[Stage 40:>                                                         (0 + 7) / 7]
+
+[Stage 40:========>                                                 (1 + 6) / 7]
+
+[Stage 40:=================================================>        (6 + 1) / 7]
+
+                                                                                
++------------+---------+----------+
+|country_name|continent|        id|
++------------+---------+----------+
+|      France|   Europe|5094605749|
+|      France|   Europe|5093495048|
+|      France|   Europe|5077757724|
++------------+---------+----------+
+only showing top 3 rows
+=== ACTIONS ===
+show above; count: 10000
+first: Row(country_name='China', id=227417393, latitude=33.15219798270325, longitude=100.85840672174572, sex='Male')
+take(2): [Row(country_name='China', id=227417393, latitude=33.15219798270325, longitude=100.85840672174572, sex='Male'), Row(country_name='Haiti', id=6821129477, latitude=19.325567983697297, longitude=-72.43795260265814, sex='Female')]
+collect on limit(2): [Row(country_name='China', id=227417393, latitude=33.15219798270325, longitude=100.85840672174572, sex='Male'), Row(country_name='Haiti', id=6821129477, latitude=19.325567983697297, longitude=-72.43795260265814, sex='Female')]
+=== SQL ===
+
+[Stage 54:>                                                       (0 + 12) / 12]
+
+                                                                                
++-------------+----+
+| country_name|   n|
++-------------+----+
+|        China|1812|
+|        India|1733|
+|United States| 461|
+|    Indonesia| 336|
+|     Pakistan| 315|
++-------------+----+
+
++--------------------+---+
+|        country_name|  n|
++--------------------+---+
+|           Indonesia|336|
+|              Brazil|264|
+|        South Africa| 69|
+|            Tanzania| 63|
+|Congo, Democratic...| 56|
++--------------------+---+
+
++------------+---------+----+
+|country_name|continent|   n|
++------------+---------+----+
+|       China|     Asie|1812|
+|      France|   Europe|  94|
++------------+---------+----+
+
++------------+----------+
+|country_name|hemisphere|
++------------+----------+
+|       China|      Nord|
+|       Haiti|      Nord|
+|       India|      Nord|
++------------+----------+
+
+SQL vs API France: 94 94
+=== EXPLAIN ===
+== Physical Plan ==
+*(1) Filter (isnotnull(country_name#6) AND (country_name#6 = France))
++- FileScan json [country_name#6,id#7L,latitude#8,longitude#9,sex#10] Batched: false, DataFilters: [isnotnull(country_name#6), (country_name#6 = France)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/D:/ADATA/projet2-spark/data/agents.json], PartitionFilters: [], PushedFilters: [IsNotNull(country_name), EqualTo(country_name,France)], ReadSchema: struct<country_name:string,id:bigint,latitude:double,longitude:double,sex:string>
+
+
+Opération réussie : le processus de PID 21256 (processus enfant de PID 5796) a été
+arrêté.
+Opération réussie : le processus de PID 5796 (processus enfant de PID 23268) a été
+arrêté.
+Opération réussie : le processus de PID 23268 (processus enfant de PID 12916) a été
+arrêté.

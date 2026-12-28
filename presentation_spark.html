@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projet 2 Spark SQL et DataFrames</title>
+  <style>
+    :root { color-scheme: light; --navy:#0c2945; --blue:#1167ac; --pale:#eef6fb; --ink:#182535; --muted:#52657a; --cyan:#73e3ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#081c31; color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+    .slide { display:none; width:min(100vw,1280px); min-height:min(100vh,720px); margin:auto; padding:62px 78px 80px; background:#f9fbfd; position:relative; box-shadow:0 8px 32px #0005; overflow:hidden; }
+    .slide.active { display:block; }
+    .slide::before { content:""; position:absolute; top:0; left:0; right:0; height:8px; background:linear-gradient(90deg,#e7834d,#40c4e8); z-index:1; }
+    .kicker { font-size:18px; color:var(--blue); font-weight:bold; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { color:var(--navy); font-size:62px; line-height:1.08; margin:38px 0 20px; }
+    h2 { color:var(--navy); font-size:43px; line-height:1.13; margin:24px 0 28px; }
+    p,li { font-size:26px; line-height:1.38; }
+    p { margin:0 0 18px; }
+    ul { margin:0; padding-left:32px; }
+    li { margin:0 0 15px; }
+    .subtitle { color:var(--muted); font-size:30px; max-width:930px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .card { background:var(--pale); border-radius:14px; padding:25px 28px; box-shadow:0 9px 24px #13365413; }
+    .card h3 { color:var(--navy); font-size:28px; margin:0 0 12px; }
+    .card p,.card li { font-size:23px; }
+    .metric { color:var(--blue); font-size:50px; font-weight:bold; margin-bottom:7px; }
+    .code { background:#0b2a49; color:#f5f9ff; padding:25px 30px; border-radius:13px; font:24px/1.45 Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; box-shadow:0 18px 35px #081a2a2a; }
+    .small { font-size:21px; color:var(--muted); }
+    footer { position:absolute; left:78px; right:78px; bottom:29px; display:flex; justify-content:space-between; color:var(--muted); font-size:18px; }
+    .controls { position:fixed; top:22px; right:20px; display:flex; gap:8px; z-index:10; }
+    button { border:1px solid #ffffff55; border-radius:8px; background:#123e64d9; color:#fff; padding:9px 14px; font-size:16px; cursor:pointer; backdrop-filter:blur(8px); }
+    button:focus-visible { outline:3px solid #f2a23a; }
+    .photo { color:#f4f9fd; background-color:#071a30; background-size:cover; background-position:center; }
+    .photo h1,.photo h2,.photo .card h3 { color:#fff; }
+    .photo .kicker { color:var(--cyan); }
+    .photo .subtitle,.photo .small,.photo footer { color:#d0e3ef; }
+    .photo .card { background:#0b2b49bb; border:1px solid #76dafa55; box-shadow:0 14px 30px #0005; backdrop-filter:blur(8px); }
+    .photo .metric { color:#84e7ff; }
+    .hero { background-image:linear-gradient(90deg,#06192ff5 0%,#06192fdb 37%,#06192f15 100%),url('assets/distributed-compute.png'); }
+    .hero h1 { max-width:600px; margin-top:65px; font-size:72px; }
+    .hero .subtitle { max-width:550px; }
+    .hero .small { max-width:590px; font-size:23px; }
+    .context { background-image:linear-gradient(90deg,#f9fbfd 0%,#f9fbfd 48%,#f9fbfded 60%,#f9fbfd0a 100%),url('assets/distributed-compute.png'); background-size:cover; background-position:center; }
+    .context h2 { max-width:660px; margin-bottom:19px; }
+    .context .grid { display:block; max-width:575px; }
+    .context .card { padding:15px 21px; margin-bottom:11px; border:1px solid #d8e9f1; background:#ffffffeb; }
+    .context .card h3 { font-size:24px; margin-bottom:6px; }
+    .context .card p { font-size:18px; margin:0 0 6px; line-height:1.3; }
+    .context > p { max-width:575px; font-size:19px; margin-top:16px !important; }
+    .architecture { background-image:linear-gradient(90deg,#06192ff5 0%,#06192fe8 43%,#06192f10 100%),url('assets/spark-architecture.png'); }
+    .architecture ul { max-width:600px; }
+    .architecture li { font-size:24px; }
+    .architecture .card { max-width:605px; margin-top:24px !important; padding:18px 22px; }
+    .architecture .card p { font-size:21px; margin:0; }
+    .compare .card { border:1px solid #d4e4ed; min-height:270px; }
+    .compare .card:first-child { border-top:6px solid #e78c5a; }
+    .compare .card:last-child { border-top:6px solid #39a9d2; }
+    .data-map { background-image:linear-gradient(90deg,#06192ff5 0%,#06192fe8 39%,#06192f16 100%),url('assets/world-data.png'); }
+    .data-map .grid { display:block; max-width:570px; }
+    .data-map .card { margin-bottom:12px; padding:12px 22px; }
+    .data-map .card p { margin:0; font-size:20px; }
+    .data-map .card h3 { font-size:23px; margin-bottom:4px; }
+    .data-map .metric { font-size:44px; line-height:1; }
+    .data-map .code { max-width:570px; margin-top:14px !important; padding:14px 20px; font-size:18px; background:#0b2b49dd; }
+    .code-slide { background-image:linear-gradient(90deg,#f9fbfd 0%,#f9fbfd 69%,#f9fbfddd 83%,#f9fbfd44 100%),url('assets/spark-architecture.png'); background-size:cover; background-position:center; }
+    .code-slide .code { max-width:930px; font-size:22px; }
+    .code-slide > p { max-width:930px; }
+    .results { background-image:linear-gradient(90deg,#06192fd9,#06192f73),url('assets/world-data.png'); }
+    .results .card { min-height:165px; }
+    .closing { background-image:linear-gradient(90deg,#06192ff7 0%,#06192fdf 60%,#06192f60 100%),url('assets/distributed-compute.png'); }
+    .closing ul { max-width:900px; }
+    .closing li { font-size:23px; }
+    .closing .small { max-width:960px; }
+    @media (max-width:800px) { .slide{padding:38px 35px 78px; min-height:100vh} h1{font-size:44px} h2{font-size:34px} p,li{font-size:21px} .grid{grid-template-columns:1fr} .code{font-size:18px} footer{left:35px;right:35px} }
+    @media print { body{background:#fff} .slide,.slide.active{display:block; width:100%; height:100vh; min-height:0; box-shadow:none; page-break-after:always} .controls{display:none} }
+  </style>
+</head>
+<body>
+  <section class="slide photo hero active" aria-label="Diapositive 1">
+    <div class="kicker">Projet 2</div>
+    <h1>Spark SQL et DataFrames</h1>
+    <p class="subtitle">Analyse du fichier original <strong>agents.json</strong> avec PySpark</p>
+    <p class="small" style="margin-top:80px">Présentation de Spark, syntaxe des requêtes, installation et résultats du TP</p>
+    <footer><span>Projet 2 Spark</span><span>1 / 9</span></footer>
+  </section>
+  <section class="slide context" aria-label="Diapositive 2">
+    <div class="kicker">Contexte</div>
+    <h2>Spark traite des données NoSQL</h2>
+    <div class="grid">
+      <div class="card"><h3>Apache Spark</h3><p>Moteur de calcul distribué pour l'analyse de données.</p><p>Il lit, transforme et agrège les données.</p></div>
+      <div class="card"><h3>Bases NoSQL</h3><p>Systèmes de stockage comme MongoDB, Cassandra ou Redis.</p><p>Spark peut y accéder avec des connecteurs.</p></div>
+    </div>
+    <p style="margin-top:32px">Le fichier JSON Lines de ce TP fournit des données semi structurées. Spark n'est pas lui-même une base de données.</p>
+    <footer><span>Projet 2 Spark</span><span>2 / 9</span></footer>
+  </section>
+  <section class="slide photo architecture" aria-label="Diapositive 3">
+    <div class="kicker">Architecture</div>
+    <h2>Le driver organise le calcul</h2>
+    <ul>
+      <li>Le <strong>driver</strong> construit le plan et coordonne l'exécution.</li>
+      <li>Les <strong>executors</strong> traitent les partitions par tâches.</li>
+      <li>Un gestionnaire de cluster fournit les ressources.</li>
+    </ul>
+    <div class="card" style="margin-top:34px"><p>Dans ce TP, <code>local[*]</code> utilise les cœurs de l'ordinateur. Aucun cluster externe n'est nécessaire.</p></div>
+    <footer><span>Projet 2 Spark</span><span>3 / 9</span></footer>
+  </section>
+  <section class="slide compare" aria-label="Diapositive 4">
+    <div class="kicker">Modèle de données</div>
+    <h2>RDD et DataFrame</h2>
+    <div class="grid">
+      <div class="card"><h3>RDD</h3><p>Collection distribuée de bas niveau, sans schéma tabulaire imposé.</p><p>Exemple : filtrer des objets <code>Row</code> avec une fonction Python.</p></div>
+      <div class="card"><h3>DataFrame</h3><p>Collection distribuée avec colonnes et types.</p><p>Spark SQL optimise ses opérations grâce au schéma.</p></div>
+    </div>
+    <p style="margin-top:30px">Une transformation prépare le calcul. Une action comme <code>count()</code> le déclenche.</p>
+    <footer><span>Projet 2 Spark</span><span>4 / 9</span></footer>
+  </section>
+  <section class="slide photo data-map" aria-label="Diapositive 5">
+    <div class="kicker">Données</div>
+    <h2>Le fichier agents.json</h2>
+    <div class="grid">
+      <div class="card"><div class="metric">10 000</div><p>lignes JSON, un objet par ligne</p></div>
+      <div class="card"><h3>Schéma inféré</h3><p><code>country_name</code>, <code>id</code>, <code>latitude</code>, <code>longitude</code>, <code>sex</code></p></div>
+    </div>
+    <div class="code" style="margin-top:27px">agents = spark.read.json("agents.json")
+agents.printSchema()</div>
+    <footer><span>Projet 2 Spark</span><span>5 / 9</span></footer>
+  </section>
+  <section class="slide code-slide" aria-label="Diapositive 6">
+    <div class="kicker">API DataFrame</div>
+    <h2>Filtrer et compter</h2>
+    <div class="code">french_agents = agents.filter(
+    agents.country_name == "France"
+)
+chinese_agents = agents.filter(
+    agents.country_name == "China"
+)
+chinese_agents.count()  # 1812</div>
+    <p style="margin-top:24px"><code>filter()</code> crée un nouveau DataFrame. <code>count()</code> lance le calcul.</p>
+    <footer><span>Projet 2 Spark</span><span>6 / 9</span></footer>
+  </section>
+  <section class="slide code-slide" aria-label="Diapositive 7">
+    <div class="kicker">Spark SQL</div>
+    <h2>Interroger les mêmes données en SQL</h2>
+    <div class="code">agents.createOrReplaceTempView("agents")
+spark.sql("""
+  SELECT country_name, COUNT(*) AS n
+  FROM agents
+  GROUP BY country_name
+  ORDER BY n DESC
+  LIMIT 5
+""").show()</div>
+    <p style="margin-top:23px">L'API DataFrame et SQL utilisent le même moteur Spark SQL.</p>
+    <footer><span>Projet 2 Spark</span><span>7 / 9</span></footer>
+  </section>
+  <section class="slide photo results" aria-label="Diapositive 8">
+    <div class="kicker">Résultats mesurés</div>
+    <h2>Les valeurs du sujet sont retrouvées</h2>
+    <div class="grid">
+      <div class="card"><div class="metric">1 812</div><p>agents chinois</p></div>
+      <div class="card"><div class="metric">41</div><p>agents français avec latitude négative</p></div>
+      <div class="card"><div class="metric">94</div><p>agents français, également comptés via RDD</p></div>
+      <div class="card"><h3>Premier agent français</h3><p>Identifiant <strong>5130782577</strong></p></div>
+    </div>
+    <footer><span>Projet 2 Spark</span><span>8 / 9</span></footer>
+  </section>
+  <section class="slide photo closing" aria-label="Diapositive 9">
+    <div class="kicker">Méthode et conclusion</div>
+    <h2>Installation et exécution vérifiées</h2>
+    <ul>
+      <li>Windows, Python 3.12.10, Java 17 et PySpark 4.3.0.</li>
+      <li>Les 14 étapes du TP ont été exécutées sur le dataset original.</li>
+      <li><code>head</code> donne les premières lignes ; <code>tail</code> donne les dernières.</li>
+      <li>Le rapport contient les commandes, les sorties réelles et les explications.</li>
+    </ul>
+    <p class="small" style="margin-top:25px">La version 2.3.1 montrée dans l'énoncé a été remplacée par une version compatible avec l'environnement actuel.</p>
+    <footer><span>Projet 2 Spark</span><span>9 / 9</span></footer>
+  </section>
+  <div class="controls" aria-label="Navigation"><button id="prev" aria-label="Diapositive précédente">Précédent</button><button id="next" aria-label="Diapositive suivante">Suivant</button></div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let current = 0;
+    function show(index) {
+      slides[current].classList.remove('active');
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides[current].classList.add('active');
+      location.hash = `slide-${current + 1}`;
+    }
+    document.getElementById('prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('next').addEventListener('click', () => show(current + 1));
+    document.addEventListener('keydown', event => {
+      if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
+      if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+      if (event.key === 'Home') show(0);
+      if (event.key === 'End') show(slides.length - 1);
+    });
+    const initial = Number(location.hash.replace('#slide-', ''));
+    if (initial >= 1 && initial <= slides.length) show(initial - 1);
+  </script>
+</body>
+</html>

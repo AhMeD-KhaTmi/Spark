@@ -21,7 +21,7 @@ The project ran on one Windows machine in Spark's `local[*]` mode. Cache behavio
 
 The verified environment was **Python 3.12.10**, **Java 17.0.21.1**, and **PySpark 4.3.0**. The assignment's example uses Spark 2.3.1. The results above came from PySpark 4.3.0.
 
-From the local project folder, with Python 3.12 and a JDK 17 installed, use PowerShell. If needed, set `JAVA_HOME` to the JDK installation directory before running the commands.
+From the project folder, with Python 3.12 and a JDK 17 installed, use PowerShell. If needed, set `JAVA_HOME` to the JDK installation directory before running the commands.
 
 ```powershell
 java -version
@@ -46,13 +46,13 @@ try {
 }
 ```
 
-## Local project files
+## Project files
 
 | File | Purpose |
 | --- | --- |
-| `rapport_projet2_spark.md` | French report covering installation, query syntax, and all 14 practical steps. |
-| `tp_spark_sql.py`, `tp_spark_sql_output.txt` | Practical steps 4–14 and their recorded output. |
-| `sql_syntax_demo.py`, `sql_syntax_demo_output.txt` | DataFrame and Spark SQL examples, including a physical query plan. |
-| `data_inspection.txt`, `pyspark_shell_session.txt` | Dataset inspection and interactive shell evidence for steps 1–3. |
-| `install_log.txt` | Verified versions and setup diagnostics. |
-| `presentation_spark.html`, `assets/` | French presentation prototype and its images. Open the HTML in a browser and use the arrow keys to navigate. |
+| [`rapport_projet2_spark.md`](rapport_projet2_spark.md) | French report covering installation, query syntax, and all 14 practical steps. |
+| [`tp_spark_sql.py`](tp_spark_sql.py), [`tp_spark_sql_output.txt`](tp_spark_sql_output.txt) | Practical steps 4–14 and their recorded output. |
+| [`sql_syntax_demo.py`](sql_syntax_demo.py), [`sql_syntax_demo_output.txt`](sql_syntax_demo_output.txt) | DataFrame and Spark SQL examples, including a physical query plan. |
+| [`data_inspection.txt`](data_inspection.txt), [`pyspark_shell_session.txt`](pyspark_shell_session.txt) | Dataset inspection and interactive shell evidence for steps 1–3. |
+| [`install_log.txt`](install_log.txt) | Verified versions and setup diagnostics. |
+| [`presentation_spark.html`](presentation_spark.html), [`assets/`](assets/) | French presentation prototype and its images. Open the HTML in a browser and use the arrow keys to navigate. |

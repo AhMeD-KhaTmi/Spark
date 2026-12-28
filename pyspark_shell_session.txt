@@ -1,0 +1,124 @@
+Python 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)] on win32
+Type "help", "copyright", "credits" or "license" for more information.
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 23:41:17 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/16 23:41:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /__ / .__/\_,_/_/ /_/\_\   version 4.3.0
+      /_/
+
+Using Python version 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025 12:21:36)
+Spark context Web UI available at http://Pc:4040
+Spark context available as 'sc' (master = local[*], app id = local-1797460878776).
+SparkSession available as 'spark'.
+>>>print('=== ETAPE 3 ==='); print(type(spark)); spark.range(5).show()
+=== ETAPE 3 ===
+<class 'pyspark.sql.session.SparkSession'>
++---+
+| id|
++---+
+|  0|
+|  1|
+|  2|
+|  3|
+|  4|
++---+
+
+>>> print('=== ETAPE 4 ==='); agents=spark.read.json('agents.json'); print(agentts); agents.printSchema()
+=== ETAPE 4 ===
+DataFrame[country_name: string, id: bigint, latitude: double, longitude: double,, sex: string]
+root
+ |-- country_name: string (nullable = true)
+ |-- id: long (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- sex: string (nullable = true)
+
+>>> print('=== ETAPE 5 ==='); french_agents=agents.filter(agents.country_name==''France'); print(french_agents)
+=== ETAPE 5 ===
+DataFrame[country_name: string, id: bigint, latitude: double, longitude: double,, sex: string]
+>>> print('=== ETAPE 6 ==='); chinese_agents=agents.filter(agents.country_name==='China'); print(chinese_agents.count())
+=== ETAPE 6 ===
+1812
+>>> print('=== ETAPE 7 ==='); print(french_agents.first())
+=== ETAPE 7 ===
+Row(country_name='France', id=5130782577, latitude=-0.21142875508479517, longituude=-0.003950214433749498, sex='Female')
+>>> print('=== ETAPE 8 ==='); print(chinese_agents.first())
+=== ETAPE 8 ===
+Row(country_name='China', id=227417393, latitude=33.15219798270325, longitude=1000.85840672174572, sex='Male')
+>>> print('=== ETAPE 9 ==='); agent=french_agents.first(); print(agent.country_nname,agent.id); print(agent['id'],agent.asDict())
+=== ETAPE 9 ===
+France 5130782577
+5130782577 {'country_name': 'France', 'id': 5130782577, 'latitude': -0.211428755508479517, 'longitude': -0.003950214433749498, 'sex': 'Female'}
+>>>print('=== ETAPE 10 ==='); print(agents.filter(agents.country_name=='France'').filter(agents.latitude<0).count()); print(agents.filter((agents.country_name==='France') & (agents.latitude<0)).count())
+=== ETAPE 10 ===
+41
+41
+>>> print('=== ETAPE 11 ==='); french_agents.show()
+=== ETAPE 11 ===
++------------+----------+--------------------+--------------------+------+
+|country_name|        id|            latitude|           longitude|   sex|      
++------------+----------+--------------------+--------------------+------+      
+|      France|5130782577|-0.21142875508479517|-0.00395021443374...|Female|      
+|      France|5125653041|  1.5099359591520582| -1.7155442515387973|Female|      
+|      France|5092935162| 0.06978158062530335|  -1.529365900793559|Female|      
+|      France|5108968681|-0.15326107452236482|  2.1243709186708934|Female|      
+|      France|5078973934|-0.06137848013048675| -1.4476884573473048|Female|      
+|      France|5132969816|  1.1828646583062592| -0.6655754887318799|Female|      
+|      France|5079112248|  -0.217260169262005| 0.25087488920444284|Female|      
+|      France|5108994896| 0.49047553633530405| 0.12140982654262467|Female|      
+|      France|5130956195| -0.4702673586856353|  0.9266846158973026|  Male|      
+|      France|5135909518|  1.0264852068813861| -0.2140207779096717|  Male|      
+|      France|5126986401| -0.3000128566536097| 0.38070406466183515|  Male|      
+|      France|5118238997|  0.9474034213864879|  1.1594401098214056|  Male|      
+|      France|5078427269|  1.2383110079391852| -0.8057894807391559|Female|      
+|      France|5103360620|  0.8804203939951878| -1.9584312089442544|Female|      
+|      France|5087376103| 0.36735236174643593|-0.08389139935919032|  Male|      
+|      France|5127306923|  0.3357881974469305| 0.07190625070884477|  Male|      
+|      France|5105659966| 0.25437723190280187| -0.2670049016944363|Female|      
+|      France|5080236246| -0.9793883947051585| 0.09417020992108467|Female|      
+|      France|5098071394|-0.00716727104203...|  -0.564196422329451|Female|      
+|      France|5135065608|  1.2161218788026498|  0.5966144433039097|Female|      
++------------+----------+--------------------+--------------------+------+      
+only showing top 20 rows
+>>> print('=== ETAPE 12 ==='); french_agents.limit(10).show()
+=== ETAPE 12 ===
++------------+----------+--------------------+--------------------+------+
+|country_name|        id|            latitude|           longitude|   sex|      
++------------+----------+--------------------+--------------------+------+      
+|      France|5130782577|-0.21142875508479517|-0.00395021443374...|Female|      
+|      France|5125653041|  1.5099359591520582| -1.7155442515387973|Female|      
+|      France|5092935162| 0.06978158062530335|  -1.529365900793559|Female|      
+|      France|5108968681|-0.15326107452236482|  2.1243709186708934|Female|      
+|      France|5078973934|-0.06137848013048675| -1.4476884573473048|Female|      
+|      France|5132969816|  1.1828646583062592| -0.6655754887318799|Female|      
+|      France|5079112248|  -0.217260169262005| 0.25087488920444284|Female|      
+|      France|5108994896| 0.49047553633530405| 0.12140982654262467|Female|      
+|      France|5130956195| -0.4702673586856353|  0.9266846158973026|  Male|      
+|      France|5135909518|  1.0264852068813861| -0.2140207779096717|  Male|      
++------------+----------+--------------------+--------------------+------+      
+
+>>> print('=== ETAPE 13 ==='); print(agents.persist()); print(agents.is_cached,  agents.storageLevel); print(agents.count())
+=== ETAPE 13 ===
+DataFrame[country_name: string, id: bigint, latitude: double, longitude: double,, sex: string]
+True Disk Memory Deserialized 1x Replicated
+10000
+>>> print('=== ETAPE 14 ==='); print(agents.rdd.filter(lambda row: row.country_nname=='France').count())
+=== ETAPE 14 ===
+[Stage 20:>                                                         (0 + 1) / 1]                                                                                94
+>>> agents.unpersist()
+DataFrame[country_name: string, id: bigint, latitude: double, longitude: double,, sex: string]
+>>> exit()
+Opération réussie : le processus de PID 16100 (processus enfant de PID 20920) a  été
+arrêté.
+Opération réussie : le processus de PID 20920 (processus enfant de PID 17524) a  été
+arrêté.
+Opération réussie : le processus de PID 17524 (processus enfant de PID 1132) a éété
+arrêté.
+

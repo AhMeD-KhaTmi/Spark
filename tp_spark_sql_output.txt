@@ -1,0 +1,266 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 23:47:04 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/16 23:47:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+=== ETAPE 4 : lecture JSON ===
+DataFrame[country_name: string, id: bigint, latitude: double, longitude: double, sex: string]
+root
+ |-- country_name: string (nullable = true)
+ |-- id: long (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- sex: string (nullable = true)
+
+=== ETAPE 5 : filtre France ===
+DataFrame[country_name: string, id: bigint, latitude: double, longitude: double, sex: string]
+=== VERIFICATION DU NOM CHINA ===
++---------------------------------+
+|country_name                     |
++---------------------------------+
+|Afghanistan                      |
+|Albania                          |
+|Algeria                          |
+|Angola                           |
+|Argentina                        |
+|Armenia                          |
+|Australia                        |
+|Austria                          |
+|Azerbaijan                       |
+|Bahrain                          |
+|Bangladesh                       |
+|Belarus                          |
+|Belgium                          |
+|Benin                            |
+|Bhutan                           |
+|Bolivia                          |
+|Bosnia and Herzegovina           |
+|Botswana                         |
+|Brazil                           |
+|Bulgaria                         |
+|Burkina Faso                     |
+|Burma                            |
+|Burundi                          |
+|Cabo Verde                       |
+|Cambodia                         |
+|Cameroon                         |
+|Canada                           |
+|Central African Republic         |
+|Chad                             |
+|Chile                            |
+|China                            |
+|Colombia                         |
+|Comoros                          |
+|Congo, Democratic Republic of the|
+|Congo, Republic of the           |
+|Costa Rica                       |
+|Cote d'Ivoire                    |
+|Croatia                          |
+|Cuba                             |
+|Cyprus                           |
+|Czech Republic                   |
+|Denmark                          |
+|Djibouti                         |
+|Dominican Republic               |
+|Ecuador                          |
+|Egypt                            |
+|El Salvador                      |
+|Equatorial Guinea                |
+|Eritrea                          |
+|Estonia                          |
+|Ethiopia                         |
+|Finland                          |
+|France                           |
+|French Polynesia                 |
+|Gambia, The                      |
+|Gaza Strip                       |
+|Georgia                          |
+|Germany                          |
+|Ghana                            |
+|Greece                           |
+|Guatemala                        |
+|Guinea                           |
+|Guinea-Bissau                    |
+|Guyana                           |
+|Haiti                            |
+|Honduras                         |
+|Hong Kong                        |
+|Hungary                          |
+|India                            |
+|Indonesia                        |
+|Iran                             |
+|Iraq                             |
+|Ireland                          |
+|Israel                           |
+|Italy                            |
+|Jamaica                          |
+|Japan                            |
+|Jordan                           |
+|Kazakhstan                       |
+|Kenya                            |
+|Korea, North                     |
+|Korea, South                     |
+|Kosovo                           |
+|Kuwait                           |
+|Kyrgyzstan                       |
+|Laos                             |
+|Latvia                           |
+|Lebanon                          |
+|Lesotho                          |
+|Liberia                          |
+|Libya                            |
+|Lithuania                        |
+|Macau                            |
+|Macedonia                        |
+|Madagascar                       |
+|Malawi                           |
+|Malaysia                         |
+|Mali                             |
+|Mauritania                       |
+|Mauritius                        |
+|Mexico                           |
+|Moldova                          |
+|Mongolia                         |
+|Montenegro                       |
+|Morocco                          |
+|Mozambique                       |
+|Namibia                          |
+|Nepal                            |
+|Netherlands                      |
+|New Zealand                      |
+|Nicaragua                        |
+|Niger                            |
+|Nigeria                          |
+|Norway                           |
+|Oman                             |
+|Pakistan                         |
+|Panama                           |
+|Papua New Guinea                 |
+|Paraguay                         |
+|Peru                             |
+|Philippines                      |
+|Poland                           |
+|Portugal                         |
+|Puerto Rico                      |
+|Qatar                            |
+|Romania                          |
+|Russia                           |
+|Rwanda                           |
+|Saudi Arabia                     |
+|Senegal                          |
+|Serbia                           |
+|Sierra Leone                     |
+|Singapore                        |
+|Slovakia                         |
+|Slovenia                         |
+|Somalia                          |
+|South Africa                     |
+|South Sudan                      |
+|Spain                            |
+|Sri Lanka                        |
+|Sudan                            |
+|Suriname                         |
+|Swaziland                        |
+|Sweden                           |
+|Switzerland                      |
+|Syria                            |
+|Taiwan                           |
+|Tajikistan                       |
+|Tanzania                         |
+|Thailand                         |
+|Timor-Leste                      |
+|Togo                             |
+|Trinidad and Tobago              |
+|Tunisia                          |
+|Turkey                           |
+|Turkmenistan                     |
+|Uganda                           |
+|Ukraine                          |
+|United Arab Emirates             |
+|United Kingdom                   |
+|United States                    |
+|Uruguay                          |
+|Uzbekistan                       |
+|Venezuela                        |
+|Vietnam                          |
+|Yemen                            |
+|Zambia                           |
+|Zimbabwe                         |
++---------------------------------+
+
+China present: True
+Chine present: False
+=== ETAPE 6 : nombre chinois ===
+1812
+=== ETAPE 7 : premier francais filtre ===
+Row(country_name='France', id=5130782577, latitude=-0.21142875508479517, longitude=-0.003950214433749498, sex='Female')
+=== ETAPE 8 : premier chinois ===
+Row(country_name='China', id=227417393, latitude=33.15219798270325, longitude=100.85840672174572, sex='Male')
+=== ETAPE 9 : objet Row ===
+France 5130782577
+id via index: 5130782577
+dictionnaire: {'country_name': 'France', 'id': 5130782577, 'latitude': -0.21142875508479517, 'longitude': -0.003950214433749498, 'sex': 'Female'}
+=== ETAPE 10 : deux conditions ===
+41
+41
+=== ETAPE 11 : show ===
++------------+----------+--------------------+--------------------+------+
+|country_name|        id|            latitude|           longitude|   sex|
++------------+----------+--------------------+--------------------+------+
+|      France|5130782577|-0.21142875508479517|-0.00395021443374...|Female|
+|      France|5125653041|  1.5099359591520582| -1.7155442515387973|Female|
+|      France|5092935162| 0.06978158062530335|  -1.529365900793559|Female|
+|      France|5108968681|-0.15326107452236482|  2.1243709186708934|Female|
+|      France|5078973934|-0.06137848013048675| -1.4476884573473048|Female|
+|      France|5132969816|  1.1828646583062592| -0.6655754887318799|Female|
+|      France|5079112248|  -0.217260169262005| 0.25087488920444284|Female|
+|      France|5108994896| 0.49047553633530405| 0.12140982654262467|Female|
+|      France|5130956195| -0.4702673586856353|  0.9266846158973026|  Male|
+|      France|5135909518|  1.0264852068813861| -0.2140207779096717|  Male|
+|      France|5126986401| -0.3000128566536097| 0.38070406466183515|  Male|
+|      France|5118238997|  0.9474034213864879|  1.1594401098214056|  Male|
+|      France|5078427269|  1.2383110079391852| -0.8057894807391559|Female|
+|      France|5103360620|  0.8804203939951878| -1.9584312089442544|Female|
+|      France|5087376103| 0.36735236174643593|-0.08389139935919032|  Male|
+|      France|5127306923|  0.3357881974469305| 0.07190625070884477|  Male|
+|      France|5105659966| 0.25437723190280187| -0.2670049016944363|Female|
+|      France|5080236246| -0.9793883947051585| 0.09417020992108467|Female|
+|      France|5098071394|-0.00716727104203...|  -0.564196422329451|Female|
+|      France|5135065608|  1.2161218788026498|  0.5966144433039097|Female|
++------------+----------+--------------------+--------------------+------+
+only showing top 20 rows
+=== ETAPE 12 : limit 10 ===
++------------+----------+--------------------+--------------------+------+
+|country_name|        id|            latitude|           longitude|   sex|
++------------+----------+--------------------+--------------------+------+
+|      France|5130782577|-0.21142875508479517|-0.00395021443374...|Female|
+|      France|5125653041|  1.5099359591520582| -1.7155442515387973|Female|
+|      France|5092935162| 0.06978158062530335|  -1.529365900793559|Female|
+|      France|5108968681|-0.15326107452236482|  2.1243709186708934|Female|
+|      France|5078973934|-0.06137848013048675| -1.4476884573473048|Female|
+|      France|5132969816|  1.1828646583062592| -0.6655754887318799|Female|
+|      France|5079112248|  -0.217260169262005| 0.25087488920444284|Female|
+|      France|5108994896| 0.49047553633530405| 0.12140982654262467|Female|
+|      France|5130956195| -0.4702673586856353|  0.9266846158973026|  Male|
+|      France|5135909518|  1.0264852068813861| -0.2140207779096717|  Male|
++------------+----------+--------------------+--------------------+------+
+
+=== ETAPE 13 : persist ===
+DataFrame[country_name: string, id: bigint, latitude: double, longitude: double, sex: string]
+is_cached: True
+storageLevel: Disk Memory Deserialized 1x Replicated
+count apres persist: 10000
+=== ETAPE 14 : RDD ===
+
+[Stage 28:>                                                         (0 + 1) / 1]
+
+                                                                                
+RDD France: 94
+DataFrame France: 94
+Opération réussie : le processus de PID 16704 (processus enfant de PID 24124) a été
+arrêté.
+Opération réussie : le processus de PID 24124 (processus enfant de PID 18864) a été
+arrêté.
+Opération réussie : le processus de PID 18864 (processus enfant de PID 1248) a été
+arrêté.
