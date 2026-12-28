@@ -2,6 +2,10 @@
 
 This course project uses PySpark to inspect a JSON Lines dataset, load it into a DataFrame, and compare DataFrame, Spark SQL, and RDD operations. The practical work covers schema inference, filters, counts, `first()`, `show()`, `limit()`, and persistence.
 
+## Presentation
+
+[Download the illustrated French presentation](Spark_Presentation_Illustree.html) and open the HTML file in a browser. The images are embedded in the file.
+
 ## Dataset and results
 
 The [course dataset](https://s3-eu-west-1.amazonaws.com/course.oc-static.com/courses/4297166/agents.json) contains **10,000 JSON records**, one per line. The five fields are `id`, `country_name`, `sex`, `latitude`, and `longitude`. The scripts expect the dataset at `data/agents.json`.
@@ -78,4 +82,5 @@ The images are Windows Terminal captures. The shell, display tables, and SQL ima
 | [`sql_syntax_demo.py`](sql_syntax_demo.py), [`sql_syntax_demo_output.txt`](sql_syntax_demo_output.txt) | DataFrame and Spark SQL examples, including a physical query plan. |
 | [`data_inspection.txt`](data_inspection.txt), [`pyspark_shell_session.txt`](pyspark_shell_session.txt) | Dataset inspection and interactive shell evidence for steps 1–3. |
 | [`install_log.txt`](install_log.txt) | Verified versions and setup diagnostics. |
-| [`presentation_spark.html`](presentation_spark.html), [`assets/`](assets/) | French presentation prototype and its images. Open the HTML in a browser and use the arrow keys to navigate. |
+| [`Spark_Presentation_Illustree.html`](Spark_Presentation_Illustree.html) | Current French presentation with 16 slides and embedded illustrations. |
+| [`presentation_spark.html`](presentation_spark.html), [`assets/`](assets/) | Earlier presentation prototype and its images. |
